@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ActiveVibe Brand Colors - Premium Sports */
+    --background: 40 20% 96%;
+    --foreground: 30 10% 10%;
+
+    --card: 40 25% 92%;
+    --card-foreground: 30 10% 10%;
+
+    --popover: 40 20% 96%;
+    --popover-foreground: 30 10% 10%;
+
+    --primary: 30 30% 35%;
+    --primary-foreground: 40 20% 96%;
+
+    --secondary: 35 25% 80%;
+    --secondary-foreground: 30 10% 15%;
+
+    --muted: 35 15% 88%;
+    --muted-foreground: 30 10% 45%;
+
+    --accent: 35 45% 55%;
+    --accent-foreground: 40 20% 96%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 20% 82%;
+    --input: 35 20% 85%;
+    --ring: 30 30% 35%;
+
+    --radius: 0.5rem;
+
+    /* Custom ActiveVibe tokens */
+    --av-beige: 35 30% 78%;
+    --av-beige-light: 40 25% 92%;
+    --av-brown: 30 30% 35%;
+    --av-brown-light: 30 25% 50%;
+    --av-black: 30 10% 8%;
+    --av-cream: 40 30% 95%;
+    --av-gold: 38 60% 50%;
+    --av-gold-muted: 35 40% 65%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(35 30% 78%) 0%, hsl(30 25% 50%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(40 25% 92%) 0%, hsl(35 30% 85%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(30 30% 35%) 0%, hsl(30 10% 8%) 100%);
+    --gradient-overlay: linear-gradient(180deg, transparent 0%, hsl(30 10% 8% / 0.8) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 10px 40px -10px hsl(30 30% 35% / 0.15);
+    --shadow-elevated: 0 20px 60px -15px hsl(30 10% 8% / 0.25);
+    --shadow-glow: 0 0 40px hsl(38 60% 50% / 0.3);
+
+    /* Sidebar - keeping defaults */
+    --sidebar-background: 40 25% 92%;
+    --sidebar-foreground: 30 10% 10%;
+    --sidebar-primary: 30 30% 35%;
+    --sidebar-primary-foreground: 40 20% 96%;
+    --sidebar-accent: 35 25% 85%;
+    --sidebar-accent-foreground: 30 10% 15%;
+    --sidebar-border: 35 20% 82%;
+    --sidebar-ring: 38 60% 50%;
+  }
+
+  .dark {
+    --background: 30 15% 8%;
+    --foreground: 40 25% 92%;
+
+    --card: 30 12% 12%;
+    --card-foreground: 40 25% 92%;
+
+    --popover: 30 12% 10%;
+    --popover-foreground: 40 25% 92%;
+
+    --primary: 35 30% 78%;
+    --primary-foreground: 30 10% 8%;
+
+    --secondary: 30 20% 18%;
+    --secondary-foreground: 40 25% 92%;
+
+    --muted: 30 15% 20%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 38 60% 50%;
+    --accent-foreground: 30 10% 8%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 15% 20%;
+    --input: 30 15% 18%;
+    --ring: 35 30% 78%;
+
+    --av-beige: 35 25% 70%;
+    --av-beige-light: 30 15% 18%;
+    --av-brown: 35 30% 78%;
+    --av-brown-light: 35 25% 60%;
+    --av-black: 40 25% 92%;
+    --av-cream: 30 12% 15%;
+    --av-gold: 38 60% 55%;
+    --av-gold-muted: 35 40% 50%;
+
+    --sidebar-background: 30 12% 10%;
+    --sidebar-foreground: 40 25% 92%;
+    --sidebar-primary: 35 30% 78%;
+    --sidebar-primary-foreground: 30 10% 8%;
+    --sidebar-accent: 30 15% 18%;
+    --sidebar-accent-foreground: 40 25% 92%;
+    --sidebar-border: 30 15% 20%;
+    --sidebar-ring: 38 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-hero);
+  }
+
+  .btn-hero {
+    @apply bg-av-brown text-av-cream font-display text-lg tracking-wider px-8 py-4 
+           transition-all duration-300 hover:bg-av-black hover:shadow-elevated
+           border border-transparent hover:border-av-gold/30;
+  }
+
+  .btn-outline-hero {
+    @apply bg-transparent text-av-brown border-2 border-av-brown font-display text-lg 
+           tracking-wider px-8 py-4 transition-all duration-300
+           hover:bg-av-brown hover:text-av-cream;
+  }
+
+  .card-product {
+    @apply bg-card rounded-lg overflow-hidden transition-all duration-500
+           hover:shadow-elevated hover:-translate-y-2;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .diagonal-accent {
+    @apply relative;
+  }
+
+  .diagonal-accent::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-av-beige/20 to-transparent 
+           -skew-y-3 origin-top-left pointer-events-none;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 1s ease-out forwards;
+  }
+}
+
+@layer utilities {
+  .bg-av-beige {
+    background-color: hsl(var(--av-beige));
+  }
+  .bg-av-beige-light {
+    background-color: hsl(var(--av-beige-light));
+  }
+  .bg-av-brown {
+    background-color: hsl(var(--av-brown));
+  }
+  .bg-av-brown-light {
+    background-color: hsl(var(--av-brown-light));
+  }
+  .bg-av-black {
+    background-color: hsl(var(--av-black));
+  }
+  .bg-av-cream {
+    background-color: hsl(var(--av-cream));
+  }
+  .bg-av-gold {
+    background-color: hsl(var(--av-gold));
+  }
+  .bg-av-gold-muted {
+    background-color: hsl(var(--av-gold-muted));
+  }
+  
+  .text-av-beige {
+    color: hsl(var(--av-beige));
+  }
+  .text-av-brown {
+    color: hsl(var(--av-brown));
+  }
+  .text-av-brown-light {
+    color: hsl(var(--av-brown-light));
+  }
+  .text-av-black {
+    color: hsl(var(--av-black));
+  }
+  .text-av-cream {
+    color: hsl(var(--av-cream));
+  }
+  .text-av-gold {
+    color: hsl(var(--av-gold));
+  }
+  
+  .border-av-beige {
+    border-color: hsl(var(--av-beige));
+  }
+  .border-av-brown {
+    border-color: hsl(var(--av-brown));
+  }
+  .border-av-gold {
+    border-color: hsl(var(--av-gold));
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--av-beige)) 0%,
+    hsl(var(--av-gold-muted)) 50%,
+    hsl(var(--av-beige)) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
